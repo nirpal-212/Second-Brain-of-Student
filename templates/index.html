@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Second Brain</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(120deg, #a1c4fd, #c2e9fb);
+        }
+
+        .container {
+            width: 60%;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .note {
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        a {
+            text-decoration: none;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <form method="GET">
+            <input type="text" name="search" placeholder="Search notes...">
+        </form>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <h1>🧠 My Second Brain</h1>
+
+    <form method="POST" action="/add">
+        <input type="text" name="title" placeholder="Enter title" required>
+        <textarea name="content" placeholder="Write your note..." required></textarea>
+        <input type="text" name="category" placeholder="Category (Study / Ideas)">
+        <button type="submit">Save Note</button>
+    </form>
+
+    <h2>Saved Notes</h2>
+
+    {% for note in notes %}
+    <div class="note">
+        <h3>{{ note[2] }}</h3>
+        <p>{{ note[3] }}</p>
+        <small>Category: {{ note[4] }}</small><br>
+        <a href="/delete/{{ note[0] }}">Delete</a>
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
